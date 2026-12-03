@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khuraijam Mexican Singh — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cobalt-deep: #07207a;
+      --cobalt-mid: #164df5;
+      --sky-glow: #6ec4ff;
+      --silver-mist: #dfe5f0;
+      --canvas-light: #f8f8f6;
+      --ink-primary: #111318;
+      --ink-muted: #5a6272;
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-bg-strong: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.36);
+      --card-white: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(17, 19, 24, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 45px rgba(13, 27, 74, 0.08);
+      --shadow-glass: 0 28px 80px rgba(6, 20, 74, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas-light);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ================= HERO SECTION (GLASSMORPHISM) ================= */
+    .hero-wrapper {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 48px);
+      overflow: hidden;
+      background: linear-gradient(135deg, #061c6e 0%, #103fd1 42%, #7cc4fa 78%, #e4e9f2 100%);
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.9;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mesh-orb-1 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -18%;
+      left: -10%;
+      background: radial-gradient(circle, #061b70 0%, #1042db 58%, transparent 76%);
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+
+    .mesh-orb-2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 700px;
+      max-height: 700px;
+      bottom: -22%;
+      right: -8%;
+      background: radial-gradient(circle, #eef1f7 0%, #cfd7e6 42%, #7bc6ff 74%, transparent 90%);
+      animation: floatSlow 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .mesh-orb-3 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 520px;
+      max-height: 520px;
+      top: 22%;
+      right: 12%;
+      background: radial-gradient(circle, #5bc0ff 0%, #2468ff 50%, transparent 75%);
+      animation: floatSlow 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -20px, 0) scale(1.06); }
+    }
+
+    .hero-glass-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1120px;
+      min-height: min(640px, 84vh);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(24px, 4vw, 44px);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glass), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    /* Hero Top Bar */
+    .hero-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .brand-wordmark em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0;
+    }
+
+    .pill-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px);
+    }
+
+    .pill-nav a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      color: rgba(255, 255, 255, 0.88);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-nav a:hover,
+    .pill-nav a.active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+
+    .mobile-drawer {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(11, 29, 98, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Hero Main Display */
+    .hero-center {
+      margin: clamp(32px, 6vh, 64px) 0;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 18px;
+    }
+
+    .spark-icon {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero-headline-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(3.1rem, 8.2vw, 6.2rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+    }
+
+    .hero-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      color: #ffffff;
+      max-width: 240px;
+    }
+
+    .hero-title-stagger {
+      margin-left: clamp(0px, 11vw, 138px);
+      margin-top: 6px;
+    }
+
+    .hero-subtitle {
+      margin-top: 22px;
+      margin-left: clamp(0px, 11vw, 138px);
+      max-width: 520px;
+      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 400;
+    }
+
+    /* Hero Bottom Bar */
+    .hero-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .circle-arrow-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .circle-arrow-btn:hover {
+      background: #ffffff;
+      color: var(--cobalt-deep);
+      transform: translateX(4px);
+    }
+
+    .hero-meta {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-handle {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= EDITORIAL SECTION (MINDLY-INSPIRED) ================= */
+    .section {
+      padding: clamp(64px, 9vw, 112px) clamp(20px, 5vw, 48px);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .editorial-header {
+      position: relative;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .editorial-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .editorial-title em {
+      font-style: italic;
+    }
+
+    .editorial-desc {
+      margin: 18px auto 28px;
+      max-width: 560px;
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    .cta-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill-dark:hover {
+      background: #1f2937;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17, 19, 24, 0.18);
+    }
+
+    .btn-pill-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--ink-primary);
+      border: 1px solid rgba(17, 19, 24, 0.14);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-pill-light:hover {
+      border-color: rgba(17, 19, 24, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(17, 19, 24, 0.06);
+    }
+
+    /* Rotating Circular Stamp */
+    .rotating-stamp {
+      position: absolute;
+      top: -12px;
+      right: -120px;
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .rotating-stamp svg.ring-text {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 22s linear infinite;
+    }
+
+    .rotating-stamp .center-star {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: var(--ink-primary);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Floating Orbit Showcase */
+    .orbit-showcase {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 0 12px;
+    }
+
+    .orbit-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      z-index: 2;
+    }
+
+    .float-card {
+      background: var(--card-white);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .float-card:hover,
+    .float-card.selected {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(16, 63, 209, 0.12);
+      border-color: rgba(22, 77, 245, 0.32);
+    }
+
+    .float-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .badge-python { background: rgba(22, 77, 245, 0.12); color: #164df5; }
+    .badge-fintech { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    .badge-copilot { background: rgba(139, 92, 246, 0.14); color: #6d28d9; }
+    .badge-sql { background: rgba(245, 158, 11, 0.15); color: #b45309; }
+
+    .float-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .float-card p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Center Monogram Orb */
+    .center-orb-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .center-orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(22, 77, 245, 0.26);
+      animation: spinSlow 36s linear infinite;
+    }
+
+    .center-orb-core {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0b2ba3 0%, #1c5cff 52%, #86ceff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 26px 60px rgba(22, 77, 245, 0.28), inset 0 2px 10px rgba(255, 255, 255, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .center-orb-core span.monogram {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 3.1rem;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .center-orb-core span.sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-top: 6px;
+    }
+
+    /* ================= CREDENTIALS SECTION ================= */
+    .section-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cobalt-mid);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ink-primary);
+    }
+
+    .section-heading em {
+      font-style: italic;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 14px rgba(17, 19, 24, 0.04);
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .filter-btn:hover:not(.active) {
+      color: var(--ink-primary);
+      background: rgba(17, 19, 24, 0.05);
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .cred-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cred-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(16, 63, 209, 0.1);
+      border-color: rgba(22, 77, 245, 0.28);
+    }
+
+    .cred-card.highlighted {
+      border-color: var(--cobalt-mid);
+      box-shadow: 0 0 0 3px rgba(22, 77, 245, 0.12), var(--shadow-soft);
+    }
+
+    .cred-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .issuer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #f1f4fa;
+      color: var(--ink-primary);
+    }
+
+    .issuer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-linkedin { background: #0a66c2; }
+    .dot-microsoft { background: #0078d4; }
+    .dot-anthropic { background: #d97757; }
+
+    .cred-id-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: #f4f6fa;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+
+    /* ================= GITHUB PROJECTS SECTION ================= */
+    .github-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 24px;
+    }
+
+    .github-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .github-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #111318 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .github-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .github-meta-text strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+    }
+
+    .github-meta-text span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px rgba(16, 63, 209, 0.1);
+      border-color: rgba(22, 77, 245, 0.28);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-name {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .project-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(17, 19, 24, 0.07);
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: #f1f4fa;
+      color: var(--ink-primary);
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cobalt-mid);
+    }
+
+    .project-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .project-links a:hover {
+      color: var(--cobalt-mid);
+      text-decoration: underline;
+    }
+
+    .projects-state-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px dashed rgba(17, 19, 24, 0.18);
+      color: var(--ink-muted);
+    }
+
+    .cred-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .cred-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .cred-summary {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 77, 245, 0.07);
+      color: #143fb8;
+    }
+
+    .cred-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(17, 19, 24, 0.07);
+    }
+
+    .cred-detail-btn {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .cred-detail-btn:hover {
+      color: var(--cobalt-mid);
+      gap: 10px;
+    }
+
+    .cred-ext-link {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .cred-ext-link:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+    }
+
+    /* ================= CONNECT GLASS BANNER ================= */
+    .connect-section {
+      padding: 0 clamp(20px, 5vw, 48px) clamp(56px, 8vw, 96px);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .connect-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: clamp(32px, 5vw, 56px);
+      background: linear-gradient(125deg, #071e72 0%, #174ff2 52%, #7ec7ff 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .connect-glass-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+
+    .connect-copy h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+
+    .connect-copy h2 em {
+      font-style: italic;
+    }
+
+    .connect-copy p {
+      max-width: 480px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .connect-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--cobalt-deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-glass-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(7, 30, 114, 0.25);
+    }
+
+    .btn-glass-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-glass-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .site-footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 48px) 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* ================= MODAL & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 18, 42, 0.52);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(7, 22, 74, 0.26);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .modal-close:hover {
+      background: #e5e7eb;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 60;
+      background: var(--ink-primary);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 14px 32px rgba(17, 19, 24, 0.24);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= REVEAL ANIMATION ================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .rotating-stamp {
+        display: none;
+      }
+      .orbit-showcase {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .center-orb-stage {
+        order: -1;
+        width: 190px;
+        height: 190px;
+      }
+      .center-orb-core {
+        width: 148px;
+        height: 148px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pill-nav {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-title-stagger,
+      .hero-subtitle {
+        margin-left: 0;
+      }
+      .credentials-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO SECTION ================= -->
+  <header id="home" class="hero-wrapper">
+    <div class="mesh-orb mesh-orb-1" id="orb1"></div>
+    <div class="mesh-orb mesh-orb-2" id="orb2"></div>
+    <div class="mesh-orb mesh-orb-3" id="orb3"></div>
+
+    <div class="hero-glass-frame">
+      <div>
+        <nav class="hero-nav" aria-label="Primary Navigation">
+          <a href="#home" class="brand-wordmark">
+            Khuraijam <em>Singh</em>
+          </a>
+
+          <div class="pill-nav" role="menubar">
+            <a href="#home" class="active">Home</a>
+            <a href="#focus">Focus</a>
+            <a href="#projects">Projects</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#connect">Contact</a>
+          </div>
+
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </nav>
+
+        <div class="mobile-drawer" id="mobileDrawer">
+          <a href="#home">Home</a>
+          <a href="#focus">Focus</a>
+          <a href="#projects">Projects</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#connect">Contact</a>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-kicker">
+          <svg class="spark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+          </svg>
+          <span>Khuraijam Mexican Singh</span>
+        </div>
+
+        <div class="hero-headline-row">
+          <h1 class="hero-title">Data &amp;</h1>
+          <span class="hero-pill-badge">Python · T-SQL · FinTech · Copilot</span>
+        </div>
+        <div class="hero-title hero-title-stagger" aria-hidden="true">Clarity</div>
+
+        <p class="hero-subtitle">
+          Combining Python data analysis, T-SQL database workflows, FinTech fundamentals, and Microsoft 365 Copilot agents to turn complex information into clear action.
+        </p>
+      </div>
+
+      <div class="hero-footer">
+        <div class="hero-cta-group">
+          <a href="#credentials" class="circle-arrow-btn" aria-label="Explore credentials">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+          <div class="hero-meta">
+            <strong>7 Verified Credentials · Open Source</strong>
+            <a href="https://www.linkedin.com/in/khuraijam-mexican-singh-785067431" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            &nbsp;·&nbsp;
+            <a href="https://github.com/mexican007577" target="_blank" rel="noopener noreferrer">
+              github.com/mexican007577
+            </a>
+          </div>
+        </div>
+        <div class="hero-handle">© 2026 Khuraijam Mexican Singh</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= EDITORIAL FOCUS SECTION ================= -->
+  <main>
+    <section id="focus" class="section reveal">
+      <div class="editorial-header">
+        <h2 class="editorial-title">
+          A sharper toolkit<br />
+          <em>for modern data work.</em>
+        </h2>
+        <p class="editorial-desc">
+          Certified across analytics, relational data querying, financial technology, and AI-assisted workflows. Select any focus pillar below to highlight its matching credential.
+        </p>
+        <div class="cta-row">
+          <a href="#credentials" class="btn-pill-dark">
+            Explore Credentials
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="https://github.com/mexican007577" target="_blank" rel="noopener noreferrer" class="btn-pill-light">
+            GitHub (@mexican007577)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/khuraijam-mexican-singh-785067431" target="_blank" rel="noopener noreferrer" class="btn-pill-light">
+            LinkedIn Profile
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="rotating-stamp" aria-hidden="true">
+          <svg class="ring-text" viewBox="0 0 100 100">
+            <defs>
+              <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"></path>
+            </defs>
+            <text font-size="8.2" font-weight="600" letter-spacing="2.4" fill="#111318">
+              <textPath href="#circlePath">PYTHON • T-SQL • FINTECH • COPILOT •</textPath>
+            </text>
+          </svg>
+          <svg class="center-star" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="orbit-showcase">
+        <div class="orbit-col">
+          <button type="button" class="float-card" data-focus-id="python-data">
+            <div class="float-card-top">
+              <span class="card-icon-badge badge-python">Py</span>
+              <h3>Python Data Analysis</h3>
+            </div>
+            <p>Analyzing, cleaning, and extracting structured insights from datasets using Python.</p>
+          </button>
+
+          <button type="button" class="float-card" data-focus-id="fintech">
+            <div class="float-card-top">
+              <span class="card-icon-badge badge-fintech">FT</span>
+              <h3>FinTech Foundations</h3>
+            </div>
+            <p>Understanding digital payments, modern financial ecosystems, and technology-driven finance.</p>
+          </button>
+        </div>
+
+        <div class="center-orb-stage" aria-hidden="true">
+          <div class="center-orb-ring"></div>
+          <div class="center-orb-core">
+            <span class="monogram">KMS</span>
+            <span class="sub">Data · AI · FinTech</span>
+          </div>
+        </div>
+
+        <div class="orbit-col">
+          <button type="button" class="float-card" data-focus-id="copilot">
+            <div class="float-card-top">
+              <span class="card-icon-badge badge-copilot">AI</span>
+              <h3>Microsoft 365 Copilot</h3>
+            </div>
+            <p>Accelerating daily workflows with prebuilt Microsoft 365 Copilot agents.</p>
+          </button>
+
+          <button type="button" class="float-card" data-focus-id="tsql">
+            <div class="float-card-top">
+              <span class="card-icon-badge badge-sql">SQL</span>
+              <h3>T-SQL Data Modification</h3>
+            </div>
+            <p>Inserting, updating, and managing structured relational records accurately with T-SQL.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GITHUB PROJECTS SECTION ================= -->
+    <section id="projects" class="section reveal">
+      <div class="section-top-bar">
+        <div>
+          <span class="section-label">Open Source &amp; Code</span>
+          <h2 class="section-heading">GitHub <em>Projects</em></h2>
+        </div>
+
+        <div class="filter-pills" id="repoFilterPills" role="tablist" aria-label="Filter GitHub projects by category">
+          <button type="button" class="filter-btn active" data-cat="all">All (4)</button>
+          <button type="button" class="filter-btn" data-cat="FinTech & AI">FinTech &amp; AI (2)</button>
+          <button type="button" class="filter-btn" data-cat="SQL & Data">SQL &amp; Data (2)</button>
+        </div>
+      </div>
+
+      <div class="github-strip">
+        <div class="github-identity">
+          <div class="github-avatar" id="githubAvatar">GH</div>
+          <div class="github-meta-text">
+            <strong id="githubName">@mexican007577</strong>
+            <span id="githubStats">4 Featured Repositories · Python, SQL, FinTech &amp; AI</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-pill-light" id="refreshReposBtn" style="padding: 9px 16px; font-size: 0.82rem;">
+            Sync Live Stats
+          </button>
+          <a href="https://github.com/mexican007577" target="_blank" rel="noopener noreferrer" class="btn-pill-dark" style="padding: 9px 18px; font-size: 0.82rem;">
+            Open GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <!-- ================= CREDENTIALS SECTION ================= -->
+    <section id="credentials" class="section reveal">
+      <div class="section-top-bar">
+        <div>
+          <span class="section-label">Verified Learning</span>
+          <h2 class="section-heading">Licenses &amp; <em>Certifications</em></h2>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter certifications by issuer">
+          <button type="button" class="filter-btn active" data-filter="all">All (7)</button>
+          <button type="button" class="filter-btn" data-filter="LinkedIn">LinkedIn (3)</button>
+          <button type="button" class="filter-btn" data-filter="Microsoft">Microsoft (3)</button>
+          <button type="button" class="filter-btn" data-filter="Anthropic">Anthropic (1)</button>
+        </div>
+      </div>
+
+      <div class="credentials-grid" id="credentialsGrid"></div>
+    </section>
+
+    <!-- ================= CONNECT SECTION ================= -->
+    <section id="connect" class="connect-section reveal">
+      <div class="connect-card">
+        <div class="connect-glass-inner">
+          <div class="connect-copy">
+            <h2>Let’s connect <em>and collaborate.</em></h2>
+            <p>
+              Open to opportunities in data analysis, SQL workflows, FinTech, and AI-enabled productivity. Reach out directly on LinkedIn.
+            </p>
+          </div>
+          <div class="connect-actions">
+            <a href="https://www.linkedin.com/in/khuraijam-mexican-singh-785067431" target="_blank" rel="noopener noreferrer" class="btn-glass-white">
+              Connect on LinkedIn
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a href="https://github.com/mexican007577" target="_blank" rel="noopener noreferrer" class="btn-glass-outline">
+              GitHub Profile ↗
+            </a>
+            <button type="button" class="btn-glass-outline" id="copyProfileBtn">
+              Copy LinkedIn URL
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Khuraijam Mexican Singh</span>
+    <span>Data Analysis · FinTech · T-SQL · Microsoft 365 Copilot</span>
+  </footer>
+
+  <!-- ================= CREDENTIAL DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="credModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalIssuer" class="issuer-pill" style="margin-bottom: 14px;"></div>
+      <h3 id="modalTitle" style="font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin-bottom: 8px;"></h3>
+      <p id="modalDate" style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 8px;"></p>
+      <p id="modalCredId" class="cred-id-line" style="display: none; margin-bottom: 16px;"></p>
+      <p id="modalDesc" style="font-size: 0.94rem; color: var(--ink-primary); margin-bottom: 18px;"></p>
+      <div id="modalSkills" class="skill-tags" style="margin-bottom: 24px;"></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="https://www.linkedin.com/in/khuraijam-mexican-singh-785067431" target="_blank" rel="noopener noreferrer" class="btn-pill-dark">
+          View on LinkedIn
+        </a>
+        <button type="button" class="btn-pill-light" id="modalDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LINKEDIN_URL = 'https://www.linkedin.com/in/khuraijam-mexican-singh-785067431';
+    const GITHUB_USER = 'mexican007577';
+    const GITHUB_URL = 'https://github.com/mexican007577';
+
+    const credentials = [
+      {
+        id: 'python-data',
+        title: 'Python Data Analysis',
+        issuer: 'LinkedIn',
+        issued: 'Issued Dec 2026',
+        skills: ['Data Analysis', 'Python (Programming Language)'],
+        summary: 'Practical data analysis workflows using Python for exploring, processing, and interpreting structured datasets.',
+        details: 'Covers core Python data analysis techniques, data preparation, and analytical workflows verified through LinkedIn Learning.'
+      },
+      {
+        id: 'tsql-query-modify',
+        title: 'Query and modify data with Transact-SQL',
+        issuer: 'Microsoft',
+        issued: 'Issued Nov 2026',
+        skills: ['Financial Data Analysis', 'Data Analysis', 'Python', 'SQL', 'Excel'],
+        summary: 'End-to-end querying and modifying of relational datasets with Transact-SQL alongside analytical tooling.',
+        details: 'Combines Transact-SQL querying and data modification with financial data analysis, SQL, Python, and Excel skills.'
+      },
+      {
+        id: 'claude-code',
+        title: 'Claude Academy: Claude Code in action',
+        issuer: 'Anthropic',
+        issued: 'Issued Nov 2026',
+        credentialId: '082f1116552a5e01067eed1339731a71',
+        skills: ['Claude Code', 'AI Development'],
+        summary: 'Hands-on agentic coding and software engineering workflows powered by Anthropic’s Claude Code.',
+        details: 'Verified Anthropic Claude Academy credential covering practical code generation, debugging, and iterative development using Claude Code.'
+      },
+      {
+        id: 'genai-partnership',
+        title: 'Generative AI: From Prompts to Partnership',
+        issuer: 'LinkedIn',
+        issued: 'Issued Nov 2026',
+        skills: ['Generative AI', 'AI Literacy'],
+        summary: 'Moving beyond one-off prompting toward structured, collaborative workflows with generative AI.',
+        details: 'Builds core AI literacy and practical generative AI collaboration strategies for research, analysis, and creative problem-solving.'
+      },
+      {
+        id: 'fintech',
+        title: 'Introduction to Fintech',
+        issuer: 'LinkedIn',
+        issued: 'Issued Nov 2026',
+        skills: ['FinTech'],
+        summary: 'Foundational perspective on financial technology, digital banking innovation, and modern financial services.',
+        details: 'Explores how technology is reshaping payments, lending, financial infrastructure, and customer-facing financial products.'
+      },
+      {
+        id: 'copilot',
+        title: 'Enhance your productivity with prebuilt Microsoft 365 Copilot agents',
+        issuer: 'Microsoft',
+        issued: 'Issued Nov 2026',
+        skills: ['Microsoft 365 Copilot', 'AI Productivity'],
+        summary: 'Applying prebuilt Microsoft 365 Copilot agents to streamline everyday workplace tasks and collaboration.',
+        details: 'Demonstrates practical usage of prebuilt AI agents inside Microsoft 365 to automate repetitive work, synthesize information, and boost output.'
+      },
+      {
+        id: 'tsql',
+        title: 'Modify data with T-SQL',
+        issuer: 'Microsoft',
+        issued: 'Issued Nov 2026',
+        skills: ['T-SQL', 'Database Management'],
+        summary: 'Inserting, updating, deleting, and safely modifying relational database records using Transact-SQL.',
+        details: 'Focuses on writing accurate T-SQL data modification statements (INSERT, UPDATE, DELETE) while maintaining relational data integrity.'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let highlightedId = null;
+
+    const gridEl = document.getElementById('credentialsGrid');
+    const filterButtons = document.querySelectorAll('#credentials .filter-btn');
+    const modalCredId = document.getElementById('modalCredId');
+    const focusCards = document.querySelectorAll('.float-card');
+    const modal = document.getElementById('credModal');
+    const modalIssuer = document.getElementById('modalIssuer');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDate = document.getElementById('modalDate');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSkills = document.getElementById('modalSkills');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function renderCredentials() {
+      const items = activeFilter === 'all'
+        ? credentials
+        : credentials.filter(c => c.issuer === activeFilter);
+
+      function getDotClass(issuer) {
+        if (issuer === 'LinkedIn') return 'dot-linkedin';
+        if (issuer === 'Anthropic') return 'dot-anthropic';
+        return 'dot-microsoft';
+      }
+
+      gridEl.innerHTML = items.map(cred => {
+        const dotClass = getDotClass(cred.issuer);
+        const isHighlighted = highlightedId === cred.id ? ' highlighted' : '';
+        const tagsHtml = cred.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+        const credIdHtml = cred.credentialId
+          ? `<div class="cred-id-line">Credential ID: ${cred.credentialId}</div>`
+          : '';
+
+        return `
+          <article class="cred-card${isHighlighted}" data-cred-id="${cred.id}">
+            <div>
+              <div class="cred-header">
+                <span class="issuer-pill">
+                  <span class="issuer-dot ${dotClass}"></span>
+                  ${cred.issuer}
+                </span>
+                <span class="cred-date">${cred.issued}</span>
+              </div>
+              <h3 class="cred-title" style="margin-top: 16px;">${cred.title}</h3>
+              <p class="cred-summary" style="margin-top: 8px;">${cred.summary}</p>
+              ${credIdHtml}
+            </div>
+
+            <div>
+              <div class="skill-tags" style="margin-bottom: 16px;">${tagsHtml}</div>
+              <div class="cred-actions">
+                <button type="button" class="cred-detail-btn" data-open-modal="${cred.id}">
+                  Show credential details
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <a href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" class="cred-ext-link">
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(credId) {
+      const cred = credentials.find(c => c.id === credId);
+      if (!cred) return;
+      const dotClass = cred.issuer === 'LinkedIn'
+        ? 'dot-linkedin'
+        : cred.issuer === 'Anthropic'
+          ? 'dot-anthropic'
+          : 'dot-microsoft';
+      modalIssuer.innerHTML = `<span class="issuer-dot ${dotClass}"></span> ${cred.issuer}`;
+      modalTitle.textContent = cred.title;
+      modalDate.textContent = cred.issued;
+      if (cred.credentialId) {
+        modalCredId.textContent = 'Credential ID: ' + cred.credentialId;
+        modalCredId.style.display = 'block';
+      } else {
+        modalCredId.style.display = 'none';
+      }
+      modalDesc.textContent = cred.details;
+      modalSkills.innerHTML = cred.skills.map(s => `<span class="skill-tag">${s}</span>`).join('');
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    // Event delegation for credential detail buttons
+    gridEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-modal]');
+      if (btn) {
+        openModal(btn.getAttribute('data-open-modal'));
+      }
+    });
+
+    // Issuer filter buttons
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        highlightedId = null;
+        filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+        focusCards.forEach(c => c.classList.remove('selected'));
+        renderCredentials();
+      });
+    });
+
+    // Focus cards link directly to matching credential
+    focusCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const targetId = card.getAttribute('data-focus-id');
+        activeFilter = 'all';
+        highlightedId = targetId;
+        filterButtons.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
+        focusCards.forEach(c => c.classList.toggle('selected', c === card));
+        renderCredentials();
+
+        const credSection = document.getElementById('credentials');
+        if (credSection) {
+          credSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Modal closing
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // Copy LinkedIn URL with fallback
+    document.getElementById('copyProfileBtn').addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(LINKEDIN_URL);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = LINKEDIN_URL;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast('LinkedIn profile link copied');
+      } catch {
+        showToast('Copy failed — use the LinkedIn button instead');
+      }
+    });
+
+    // Mobile drawer toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Subtle hero orb mouse parallax
+    const heroEl = document.getElementById('home');
+    const orb1 = document.getElementById('orb1');
+    const orb2 = document.getElementById('orb2');
+    const orb3 = document.getElementById('orb3');
+    heroEl.addEventListener('mousemove', (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      orb1.style.transform = `translate3d(${x * -24}px, ${y * -18}px, 0)`;
+      orb2.style.transform = `translate3d(${x * 28}px, ${y * 22}px, 0)`;
+      orb3.style.transform = `translate3d(${x * 16}px, ${y * -24}px, 0)`;
+    });
+
+    // Scroll reveal observer
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // ================= FEATURED GITHUB PROJECTS =================
+    const projectsGridEl = document.getElementById('projectsGrid');
+    const repoFilterPillsEl = document.getElementById('repoFilterPills');
+    const githubAvatarEl = document.getElementById('githubAvatar');
+    const githubNameEl = document.getElementById('githubName');
+    const githubStatsEl = document.getElementById('githubStats');
+    const refreshReposBtn = document.getElementById('refreshReposBtn');
+
+    const featuredProjects = [
+      {
+        repoKey: 'customer_sql_project',
+        title: 'Customer SQL Project',
+        category: 'SQL & Data',
+        badge: 'SQL · Jupyter Notebook',
+        tags: ['SQL', 'Data Analysis', 'Jupyter Notebook'],
+        description: 'SQL-driven customer data exploration and analytical querying notebook built to surface structured customer insights.',
+        url: 'https://github.com/mexican007577/customer_sql_project/blob/main/customer_project_sql.ipynb',
+        ctaLabel: 'Open Notebook ↗',
+        stars: null,
+        forks: null
+      },
+      {
+        repoKey: 'TCS_vs_Infosys_Capstone.ipynb',
+        title: 'TCS vs Infosys Capstone',
+        category: 'SQL & Data',
+        badge: 'Financial Data · Notebook',
+        tags: ['Financial Data Analysis', 'Python', 'Capstone'],
+        description: 'Comparative financial and business performance capstone notebook analyzing TCS alongside Infosys.',
+        url: 'https://github.com/mexican007577/TCS_vs_Infosys_Capstone.ipynb/blob/main/TCS_vs_Infosys_Capstone.ipynb',
+        ctaLabel: 'Open Notebook ↗',
+        stars: null,
+        forks: null
+      },
+      {
+        repoKey: 'creditrisk-ai_simulator',
+        title: 'CreditRisk AI Simulator',
+        category: 'FinTech & AI',
+        badge: 'FinTech · AI Simulation',
+        tags: ['FinTech', 'Credit Risk', 'AI Simulator'],
+        description: 'AI-powered credit risk simulation project exploring automated risk evaluation and financial decision scenarios.',
+        url: 'https://github.com/mexican007577/creditrisk-ai_simulator',
+        ctaLabel: 'View Repository ↗',
+        stars: null,
+        forks: null
+      },
+      {
+        repoKey: 'FIN112_AI_Investment_Project',
+        title: 'FIN112 AI Investment Project',
+        category: 'FinTech & AI',
+        badge: 'FinTech · AI Investment',
+        tags: ['FinTech', 'Investment Analysis', 'AI'],
+        description: 'Applied finance and AI investment analysis project examining technology-assisted portfolio and investment workflows.',
+        url: 'https://github.com/mexican007577/FIN112_AI_Investment_Project',
+        ctaLabel: 'View Repository ↗',
+        stars: null,
+        forks: null
+      }
+    ];
+
+    let activeProjectCategory = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderRepos() {
+      const visible = activeProjectCategory === 'all'
+        ? featuredProjects
+        : featuredProjects.filter(p => p.category === activeProjectCategory);
+
+      projectsGridEl.innerHTML = visible.map(project => {
+        const statsHtml = project.stars !== null
+          ? `<div class="project-stats" aria-label="Repository stats"><span>★ ${project.stars}</span><span>⑂ ${project.forks}</span></div>`
+          : `<span class="cred-date">${escapeHtml(project.category)}</span>`;
+        const tagsHtml = project.tags.map(t => `<span class="skill-tag">${escapeHtml(t)}</span>`).join('');
+
+        return `
+          <article class="project-card">
+            <div>
+              <div class="project-header">
+                <h3 class="project-name">${escapeHtml(project.title)}</h3>
+                ${statsHtml}
+              </div>
+              <p class="project-desc" style="margin-top: 10px;">${escapeHtml(project.description)}</p>
+              <div class="skill-tags" style="margin-top: 14px;">${tagsHtml}</div>
+            </div>
+            <div class="project-footer">
+              <span class="lang-badge">
+                <span class="lang-dot"></span>
+                ${escapeHtml(project.badge)}
+              </span>
+              <div class="project-links">
+                <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.ctaLabel)}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function syncLiveGitHubStats(showFeedback) {
+      try {
+        const [profileRes, reposRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${GITHUB_USER}`),
+          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=30`)
+        ]);
+
+        if (profileRes.ok) {
+          const profile = await profileRes.json();
+          if (profile.avatar_url) {
+            githubAvatarEl.innerHTML = `<img src="${escapeHtml(profile.avatar_url)}" alt="${escapeHtml(profile.login || GITHUB_USER)} avatar" />`;
+          }
+          githubNameEl.textContent = profile.name ? `${profile.name} (@${profile.login})` : `@${GITHUB_USER}`;
+          const repoCount = typeof profile.public_repos === 'number' ? profile.public_repos : 4;
+          const followers = typeof profile.followers === 'number' ? profile.followers : 0;
+          githubStatsEl.textContent = `4 Featured Projects · ${repoCount} public ${repoCount === 1 ? 'repo' : 'repos'} · ${followers} ${followers === 1 ? 'follower' : 'followers'}`;
+        }
+
+        if (reposRes.ok) {
+          const liveRepos = await reposRes.json();
+          if (Array.isArray(liveRepos)) {
+            const byName = new Map(liveRepos.map(r => [String(r.name || '').toLowerCase(), r]));
+            featuredProjects.forEach(p => {
+              const match = byName.get(p.repoKey.toLowerCase());
+              if (match) {
+                p.stars = Number(match.stargazers_count || 0);
+                p.forks = Number(match.forks_count || 0);
+                if (match.description) p.description = match.description;
+              }
+            });
+            renderRepos();
+          }
+        }
+
+        if (showFeedback) showToast('GitHub stats synced');
+      } catch {
+        if (showFeedback) showToast('Live GitHub sync unavailable right now');
+      }
+    }
+
+    repoFilterPillsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeProjectCategory = btn.getAttribute('data-cat');
+      repoFilterPillsEl.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderRepos();
+    });
+
+    refreshReposBtn.addEventListener('click', () => syncLiveGitHubStats(true));
+
+    // Initial render
+    renderCredentials();
+    renderRepos();
+    syncLiveGitHubStats(false);
+  </script>
+</body>
+</html>
